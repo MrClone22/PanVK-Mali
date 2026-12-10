@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#0d1117"/>
+  <text x="40" y="52" font-size="26" font-weight="800" fill="#ffffff">How a frame reaches the GPU</text>
+  <text x="40" y="80" font-size="15" fill="#8b949e">Grey = upstream Mesa · coloured = work done in this port</text>
+
+  <!-- apps -->
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="40" y="105" width="260" height="56" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="170" y="128" fill="#e6edf3">Wine + DXVK 3.x</text>
+    <text x="170" y="149" font-size="13" font-weight="400" fill="#8b949e">D3D11 games</text>
+    <rect x="320" y="105" width="260" height="56" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="450" y="128" fill="#e6edf3">Eden / Lemon</text>
+    <text x="450" y="149" font-size="13" font-weight="400" fill="#8b949e">Switch emulators via adrenotools</text>
+    <rect x="600" y="105" width="260" height="56" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="730" y="128" fill="#e6edf3">Bannerlator</text>
+    <text x="730" y="149" font-size="13" font-weight="400" fill="#8b949e">Wayland compositor</text>
+    <rect x="880" y="105" width="280" height="56" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="1020" y="128" fill="#e6edf3">deqp-vk CTS · pvbench</text>
+    <text x="1020" y="149" font-size="13" font-weight="400" fill="#8b949e">testing in Termux</text>
+  </g>
+  <path d="M600 165V195" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="40" y="200" width="1120" height="36" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="600" y="224" text-anchor="middle" font-size="15" fill="#c9d1d9">Android system Vulkan loader  ·  Android surface / swapchain (no custom PanVK WSI)</text>
+  <path d="M600 240V262" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- driver box -->
+  <rect x="40" y="266" width="1120" height="250" rx="14" fill="#0f1729" stroke="#58a6ff" stroke-width="2"/>
+  <text x="62" y="294" font-size="18" font-weight="800" fill="#58a6ff">libvulkan_panfrost.so — PanVK, Mesa 27 upstream + port patches</text>
+
+  <g font-size="14" text-anchor="middle">
+    <!-- row 1: emulation features -->
+    <rect x="62" y="310" width="250" height="84" rx="10" fill="#1d1533" stroke="#a371f7"/>
+    <text x="187" y="334" font-weight="700" fill="#d2a8ff">Geometry &amp; tessellation</text>
+    <text x="187" y="356" fill="#c9d1d9">Mesa libpoly: VS/TCS/GS</text>
+    <text x="187" y="376" fill="#c9d1d9">as compute · transform feedback</text>
+
+    <rect x="326" y="310" width="250" height="84" rx="10" fill="#2b1e08" stroke="#d29922"/>
+    <text x="451" y="334" font-weight="700" fill="#e3b341">BC texture emulation</text>
+    <text x="451" y="356" fill="#c9d1d9">BC1–3 native · BC4/5 → EAC</text>
+    <text x="451" y="376" fill="#c9d1d9">BC6H/BC7 → ASTC (GPU transcode)</text>
+
+    <rect x="590" y="310" width="250" height="84" rx="10" fill="#0c2a1a" stroke="#3fb950"/>
+    <text x="715" y="334" font-weight="700" fill="#56d364">Fragment emulation variants</text>
+    <text x="715" y="356" fill="#c9d1d9">depth bounds · clip/cull distance</text>
+    <text x="715" y="376" fill="#c9d1d9">multi-viewport rectangles</text>
+
+    <rect x="854" y="310" width="284" height="84" rx="10" fill="#2a0f14" stroke="#f85149"/>
+    <text x="996" y="334" font-weight="700" fill="#ff7b72">Mesh shaders (experimental)</text>
+    <text x="996" y="356" fill="#c9d1d9">task/mesh run as compute + raster</text>
+    <text x="996" y="376" fill="#c9d1d9">CTS pass after DX11 tuning</text>
+
+    <!-- row 2: queues -->
+    <text x="62" y="422" text-anchor="start" font-size="14" font-weight="700" fill="#8b949e">CSF subqueues</text>
+    <rect x="62" y="432" width="340" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="232" y="458" font-weight="700" fill="#e6edf3">VERTEX_TILER</text>
+    <text x="232" y="480" fill="#8b949e">vertex / TES (no GS) / tiling</text>
+    <rect x="420" y="432" width="340" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="590" y="458" font-weight="700" fill="#e6edf3">FRAGMENT</text>
+    <text x="590" y="480" fill="#8b949e">per-tile shading, AFBC</text>
+    <rect x="778" y="432" width="360" height="64" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="958" y="458" font-weight="700" fill="#e6edf3">COMPUTE</text>
+    <text x="958" y="480" fill="#8b949e">dispatch · libpoly VS/TCS/GS · BC transcode</text>
+  </g>
+  <path d="M600 520V542" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="40" y="546" width="1120" height="36" rx="8" fill="#1a1406" stroke="#d29922"/>
+  <text x="600" y="570" text-anchor="middle" font-size="15" fill="#e3b341">kbase kmod (Mali vendor kernel driver)  ·  CSF queue groups  ·  in-process sync objects with opaque-fd export</text>
+  <path d="M600 586V600" stroke="#8b949e" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="440" y="602" width="320" height="30" rx="8" fill="#58a6ff"/>
+  <text x="600" y="623" text-anchor="middle" font-size="15" font-weight="800" fill="#0d1117">Mali-G925 Immortalis MC12 (arch 13)</text>
+</svg>
