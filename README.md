@@ -34,8 +34,7 @@ features.
 - [Conformance](#conformance)
 - [Performance work](#performance-work)
 - [Roadmap](#roadmap)
-- [Testing workflow](#testing-workflow)
-- [Troubleshooting and reporting bugs](#troubleshooting-and-reporting-bugs)
+- [Troubleshooting PC games](#troubleshooting-pc-games)
 - [Tools in this repository](#tools-in-this-repository)
 - [Credits](#credits)
 
@@ -127,61 +126,40 @@ measured against.
 5. **Presentation:** HDR10 colours and AFBC for Bannerlator. Then Switch titles,
    D3D12, and the Android X11 adrenotools release build.
 
-## Testing workflow
+## Troubleshooting PC games
 
-Everything is built and tested on the phone itself, in Termux:
+<p align="center"><img src="docs/assets/troubleshoot.svg" alt="Troubleshooting flow" width="100%"></p>
 
-```sh
-# build and install the driver under test
-~/mesa/build-android-driver.sh && cp ~/mesa/mesa-27.0-upstream/build-android/libvulkan_panfrost.so ~/vk-mesa27/
+The full guide is **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**. It
+covers Windows games run through Wine, box64 and DXVK in an Android launcher,
+with no adb or PC needed:
 
-# run a CTS group
-cd ~ && LD_LIBRARY_PATH=$HOME/mesa/deqp-termux-loader VK_ICD_FILENAMES=$HOME/vk-mesa27/panvk_icd.json \
-  ./deqp-vk --deqp-archive-dir=$HOME/deqp-run --deqp-case='dEQP-VK.synchronization2.*' \
-  --deqp-log-filename=/sdcard/Download/sync2.qpa
-
-# list what failed
-python ~/PanVK-Mali/tools/qpa_fails.py /sdcard/Download/sync2.qpa
-```
-
-Each change follows the same loop:
-
-```mermaid
-flowchart LR
-    A[Failure or slow path] --> B[Capture: qpa, images, logs]
-    B --> C[Find the cause in the driver]
-    C --> D[Patch, compile-checked]
-    D --> E[Build on the phone]
-    E --> F[Re-run the failing group]
-    F -->|still failing| C
-    F -->|clean| G[A/B against the previous build]
-    G --> H[Wider CTS rerun at each milestone]
-```
-
-## Troubleshooting and reporting bugs
-
-The full guide is in **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**: driver
-logs without adb, capturing CTS failures with their images, decoding GPU faults,
-Wine/DXVK logging, and a symptom table.
+- turning on driver, DXVK, box64 and Wine logs, all written to `/sdcard/Download/mesa-logs`;
+- telling which layer failed (game, Wine, box64, DXVK or the driver);
+- what the common `VK_ERROR_*` and Wine errors mean;
+- **finding RAM leaks**: recording memory while playing, reading the trend, and
+  telling a game/DXVK leak from a driver leak;
+- crashes, freezes and `VK_ERROR_DEVICE_LOST`;
+- stutter and low FPS.
 
 The short version:
 
 ```sh
-mkdir -p /sdcard/Download/mesa-logs          # driver logs, one file per process
-sh ~/PanVK-Mali/tools/capture.sh 'dEQP-VK.<case pattern>' mytag
+mkdir -p /sdcard/Download/mesa-logs                  # once: driver logs go here
+sh ~/PanVK-Mali/tools/memwatch.sh                    # while playing, if the game closes or slows over time
+sh ~/PanVK-Mali/tools/collect.sh mygame <driver.zip> # afterwards: one archive for the report
 ```
 
-Then open an issue with the bug report template and attach the resulting
-`/sdcard/Download/panvk-capture-*.tar.gz`.
+Then open an issue with the **Game or app problem** template and attach the
+`/sdcard/Download/panvk-report-*.tar.gz` it creates.
 
 ## Tools in this repository
 
 | Script | What it does |
 |---|---|
-| [`tools/capture.sh`](tools/capture.sh) | Runs CTS cases and packs the log, failures, device/driver info and driver logs into one archive |
-| [`tools/qpa_fails.py`](tools/qpa_fails.py) | One line per non-passing case: status, message, first error, previous case |
-| [`tools/qpa_images.py`](tools/qpa_images.py) | Extracts Result / Reference / ErrorMask images from a `.qpa` as PNGs |
-| [`tools/bc_cts.sh`](tools/bc_cts.sh) | All BC-related CTS groups in lossy and exact mode, with a summary |
+| [`tools/memwatch.sh`](tools/memwatch.sh) | Records the phone's free memory, swap and (where readable) GPU memory every few seconds while a game runs; `mark "text"` adds markers |
+| [`tools/memreport.py`](tools/memreport.py) | Reads a memwatch recording: overall and per-marker trend in MB/min, a leak verdict, and a chart |
+| [`tools/collect.sh`](tools/collect.sh) | Packs all driver, DXVK and box64 logs and memory recordings with phone and driver details into one archive, with a summary of the error lines |
 
 ## Credits
 

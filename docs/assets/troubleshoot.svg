@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs>
+<rect width="1200" height="560" rx="18" fill="#0d1117"/>
+<text x="40" y="52" font-size="26" font-weight="800" fill="#ffffff">Game problem? Start here</text>
+<text x="40" y="80" font-size="15" fill="#8b949e">Step 0 for every case: mkdir -p /sdcard/Download/mesa-logs, and DXVK_HUD=devinfo must show Mali-G925</text>
+<g transform="translate(40 110)"><rect width="266" height="100" rx="12" fill="#2d1014" stroke="#f85149" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#f85149">Closes with no message</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">memwatch.sh while playing</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">memreport.py: slope after loading?</text>
+</g>
+<path d="M173.0 212L173.0 246" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(40 250)"><rect width="266" height="140" rx="12" fill="#161b22" stroke="#f85149" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#f85149">Falling steadily?</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">yes → leak, check DXVK_HUD=memory:</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">  grows → game or DXVK</text>
+<text x="16" y="94" font-size="13.5" fill="#c9d1d9">  flat → driver, Wine or box64</text>
+<text x="16" y="115" font-size="13.5" fill="#c9d1d9">no → one big allocation failed</text>
+</g>
+<path d="M173.0 392L173.0 470" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(324 110)"><rect width="266" height="100" rx="12" fill="#2e2108" stroke="#d29922" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#d29922">Black screen / won't start</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">DXVK_LOG_LEVEL=info</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">look for VK_ERROR_* lines</text>
+</g>
+<path d="M457.0 212L457.0 246" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(324 250)"><rect width="266" height="140" rx="12" fill="#161b22" stroke="#d29922" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#d29922">Which error?</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">*_NOT_PRESENT → a Vulkan feature</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">  or extension is missing</text>
+<text x="16" y="94" font-size="13.5" fill="#c9d1d9">swapchain / acquire → display</text>
+<text x="16" y="115" font-size="13.5" fill="#c9d1d9">err:module → missing runtime</text>
+</g>
+<path d="M457.0 392L457.0 470" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(608 110)"><rect width="266" height="100" rx="12" fill="#22173d" stroke="#a371f7" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#a371f7">Wrong visuals</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">screenshot + same scene</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">A/B with the previous driver</text>
+</g>
+<path d="M741.0 212L741.0 246" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(608 250)"><rect width="266" height="140" rx="12" fill="#161b22" stroke="#a371f7" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#a371f7">Rule things out</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">PANVK_BC_EXACT=1 → textures</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">PANVK_DEBUG=noafbc → corruption</text>
+<text x="16" y="94" font-size="13.5" fill="#c9d1d9">another DXVK 3.x version</text>
+<text x="16" y="115" font-size="13.5" fill="#c9d1d9">previous driver build</text>
+</g>
+<path d="M741.0 392L741.0 470" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(892 110)"><rect width="266" height="100" rx="12" fill="#0e223d" stroke="#58a6ff" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#58a6ff">Freeze / device lost</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">PANVK_DEBUG=trace</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">PANVK_TRACE_ON_FAULT=1</text>
+</g>
+<path d="M1025.0 212L1025.0 246" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(892 250)"><rect width="266" height="140" rx="12" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/><text x="16" y="28" font-size="16" font-weight="700" fill="#58a6ff">Same spot each time?</text>
+<text x="16" y="52" font-size="13.5" fill="#c9d1d9">note the level or cutscene</text>
+<text x="16" y="73" font-size="13.5" fill="#c9d1d9">the pandecode dump covers only</text>
+<text x="16" y="94" font-size="13.5" fill="#c9d1d9">the submission that faulted</text>
+<text x="16" y="115" font-size="13.5" fill="#c9d1d9">(slow: reproduce early)</text>
+</g>
+<path d="M1025.0 392L1025.0 470" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="474" width="1120" height="50" rx="12" fill="#0f2a19" stroke="#3fb950" stroke-width="1.5"/>
+<text x="600" y="505" text-anchor="middle" font-size="16" font-weight="700" fill="#56d364">sh tools/collect.sh mygame driver.zip  →  attach panvk-report-*.tar.gz to an issue</text>
+</svg>
