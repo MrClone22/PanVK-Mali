@@ -246,7 +246,7 @@ spends its time on, record a
 | steady low FPS in one heavy scene | GPU-bound | lower resolution or effects; tell us the scene, as it feeds the optimization work |
 | stutter getting worse over time | memory pressure (swap) | section 5 |
 | FPS drops after a few minutes, phone hot | thermal throttling, also with the stock driver | a frame limit such as `PANVK_MAX_FPS=40`, or a cooler |
-| pixelated smoke or effects | they were shaded at a reduced rate in builds before December 26, 2026 | a newer build, or `PANVK_EFFECT_RATE=1x1` |
+| pixelated smoke or effects | R2 shades them at a reduced rate | `PANVK_EFFECT_RATE=1x1`; the default in newer builds |
 | blurry distance | low resolution and upscaling | `PANVK_LOD_BIAS=-0.5` |
 
 ## 8. Sending a report

@@ -25,8 +25,8 @@ around missing features.
 > in a few runs.
 
 > **What is here:** progress, measurements, the test and debugging workflow,
-> and the helper scripts. The driver source and patches are not published yet.
-> A release build (Android X11, adrenotools format) is planned.
+> and the helper scripts. The driver itself (adrenotools package) is under
+> [Releases](../../releases). The source and patches are not published yet.
 
 ---
 
