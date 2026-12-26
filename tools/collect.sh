@@ -29,6 +29,17 @@ mkdir -p "$WORK"
 } > "$WORK/info.txt"
 
 cp -r "$DIR" "$WORK/logs"
+# Crash, performance and texture logs in /sdcard/Download, with the names that
+# docs/PROFILING.md uses. Large ones are cut: their start and end tell the most.
+for f in /sdcard/Download/*_crash.txt /sdcard/Download/*_perf.txt \
+         /sdcard/Download/*_ab.txt /sdcard/Download/*_tex.txt; do
+  [ -f "$f" ] || continue
+  if [ "$(wc -c < "$f")" -gt 20000000 ]; then
+    { head -c 5000000 "$f"; echo; echo "[cut]"; tail -c 15000000 "$f"; } > "$WORK/logs/$(basename "$f")"
+  else
+    cp "$f" "$WORK/logs/"
+  fi
+done
 N=$(find "$WORK/logs" -type f | wc -l)
 echo "files collected: $N" >> "$WORK/info.txt"
 

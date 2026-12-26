@@ -16,6 +16,13 @@ options, so nothing here needs `logcat` or a PC. Everything is written to
 - [8. Sending a report](#8-sending-a-report)
 - [9. Variable reference](#9-variable-reference)
 
+Two more pages go with this one:
+
+- [SWITCHES.md](SWITCHES.md): turn optimizations off, when something looks
+  wrong or a game got worse with a new build
+- [PROFILING.md](PROFILING.md): performance logs, A/B tests, GPU profiles and
+  crash logs
+
 The scripts mentioned here are in [`tools/`](../tools). Run them from Termux,
 e.g. `sh ~/PanVK-Mali/tools/memwatch.sh`.
 
@@ -25,7 +32,7 @@ e.g. `sh ~/PanVK-Mali/tools/memwatch.sh`.
 
 | Check | Why |
 |---|---|
-| **DXVK 3.0 or newer** | Older DXVK does not run on this driver. |
+| **DXVK 3.0 or newer** (D3D9 to 11), **vkd3d-proton 3.x** (D3D12) | Older DXVK does not run on this driver. If a game offers both, try **D3D11** first: it is still faster here. |
 | **The game really uses PanVK** | Set `DXVK_HUD=devinfo`. The top-left overlay must name **Mali-G925** and the Mesa/PanVK driver version. If it names something else, the launcher picked a different driver. |
 | **One graphics wrapper only** | The game must go through DXVK (`d3d11.dll`, `dxgi.dll`). Turn off launcher options that wrap D3D another way (WineD3D, other translation layers) while testing. |
 | **The driver build** | Note the date or name of the driver package installed in the launcher. Every report needs it. |
@@ -82,6 +89,10 @@ one stopped first:
 | Error box from the game ("D3D11 device", "feature level") | DXVK log: which feature or format was refused |
 | Runs, then closes with no message | section 5 (memory) and section 6 (crash) |
 | Wrong colours, missing objects, flicker | driver issue most of the time: capture the scene (section 8) |
+
+**Wrong rendering, or worse than before:** run once with `PANVK_SAFE=all`. If
+that fixes it, one of the optimizations is at fault, and
+[SWITCHES.md](SWITCHES.md) finds it in a few runs.
 
 The **A/B test** settles most "is it the driver?" questions. Run the same scene
 with the previous driver build and with another DXVK 3.x version. If only one
@@ -194,7 +205,11 @@ If memory is simply too tight:
 
 ## 6. Crashes, freezes and device lost
 
-**Crash to the launcher, no message:** first rule out memory (section 5). If
+**Crash to the launcher, no message:** set
+`PANVK_CRASH_LOG=/sdcard/Download/game_crash.txt` and let it happen again. The
+end of that file tells whether Android closed the game for memory, the driver
+crashed or something else did
+([how to read it](PROFILING.md#5-crash-log)). Without it, first rule out memory (section 5). If
 memory was fine, look at the last lines of the box64 log (`BOX64_SHOWSEGV=1`)
 and the DXVK log. A segfault inside box64 with no Vulkan error is usually not
 the driver.
@@ -221,15 +236,18 @@ hang.
 
 ## 7. Stutter and low FPS
 
-Use `DXVK_HUD=fps,frametimes,memory,pipelines` (or `full`).
+Use `DXVK_HUD=fps,frametimes,memory,pipelines` (or `full`). For what the GPU
+spends its time on, record a
+[performance log](PROFILING.md#1-performance-log).
 
 | What the HUD shows | Cause | What helps |
 |---|---|---|
 | spikes the first time an effect or area appears, then smooth | shaders being compiled | normal on first run. Later runs are smoother when the launcher keeps its shader cache, so do not clear it between runs |
-| a hitch the first time a texture type appears | the driver compiles its texture-conversion (BC) shader on first use | known; precompiling these is on the roadmap |
 | steady low FPS in one heavy scene | GPU-bound | lower resolution or effects; tell us the scene, as it feeds the optimization work |
 | stutter getting worse over time | memory pressure (swap) | section 5 |
-| FPS drops after a few minutes, phone hot | thermal throttling | not a driver issue. Lower the FPS cap or use a cooler |
+| FPS drops after a few minutes, phone hot | thermal throttling, also with the stock driver | a frame limit such as `PANVK_MAX_FPS=40`, or a cooler |
+| pixelated smoke or effects | they were shaded at a reduced rate in builds before December 26, 2026 | a newer build, or `PANVK_EFFECT_RATE=1x1` |
+| blurry distance | low resolution and upscaling | `PANVK_LOD_BIAS=-0.5` |
 
 ## 8. Sending a report
 
@@ -264,6 +282,11 @@ plus a screenshot or short recording for anything visual.
 | `MESA_LOG_FILE=<file>` | PanVK | one fixed log file instead of the folder |
 | `PANVK_DEBUG=trace` + `PANVK_TRACE_ON_FAULT=1` | PanVK | dump only the GPU work that faulted (slow) |
 | `PANDECODE_DUMP_FILE=<path>` | PanVK | where that dump goes |
+| `PANVK_SAFE=all` / `sync`, `tiles`, `shaders`, `bc`, `mem` | PanVK | groups of optimizations off ([SWITCHES.md](SWITCHES.md)) |
+| `PANVK_CRASH_LOG=<file>` | PanVK | why a game disappeared ([PROFILING.md](PROFILING.md#5-crash-log)) |
+| `PANVK_PERF_LOG=<file>` | PanVK | performance log ([PROFILING.md](PROFILING.md#1-performance-log)) |
+| `PANVK_AB=<option>` | PanVK | compare a setting while playing |
+| `PANVK_MAX_FPS=<n>` | PanVK | frame limit |
 | `PANVK_BC_EXACT=1` | PanVK | exact BC texture decode: rule out texture conversion when textures look wrong |
 | `PANVK_DEBUG=noafbc` | PanVK | turn off framebuffer compression: rule it out for corruption |
 | `BOX64_LOG=1` / `2` | box64 | log detail (`2` is slow) |
