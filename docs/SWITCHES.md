@@ -37,7 +37,7 @@ with it.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `PANVK_EFFECT_RATE=2x2` | `1x1` | smoke, particles and other see-through effects at a quarter of the resolution (`1x2`, `2x1`: half). Up to 1 % faster in the games tested, but effects look pixelated |
+| `PANVK_EFFECT_RATE=2x2` | `1x1` | smoke, particles and other see-through effects at a quarter of the resolution (`1x2`, `2x1`: half). Up to 1 % faster in the games tested, but effects look pixelated. **In R2 the default is still `2x2` for DX11 and DX12 games: set `1x1` there** |
 | `PANVK_LOD_BIAS=-0.5` | `0` | sharper distant textures. `-0.3` to `-0.7` is reasonable; lower values flicker in motion and cost memory bandwidth |
 | `PANVK_BC_EXACT=1` | `0` | exact texture decoding instead of conversion: **needs much more memory** |
 
